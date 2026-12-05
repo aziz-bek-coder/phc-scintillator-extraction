@@ -11,9 +11,11 @@ periods:  python scripts/make_m5_configs.py periods
           the height stay at the optimum, the period runs over PERIODS_UM (dense near
           lambda/n_LYSO = 0.232 um, where both optima sit). Order 7 on the 18 x 4
           optimisation grid, as in the spectral check: configs/m5_period_scan.json.
-          --fine: the periods near both optima (FINE_PERIODS_UM, the M4 optima included)
-          on a 36 x 8 grid, to tell sharp angular features of the coarse grid from real
-          ones: configs/m5_period_scan_fine.json.
+          --fine near: the periods near both optima (FINE_PERIODS_UM["near"], the M4
+          optima included) on a 36 x 8 grid, to tell sharp angular features of the coarse
+          grid from real ones: configs/m5_period_scan_fine.json.
+          --fine edge: the same check just above the optima, where the coarse early gain
+          falls (FINE_PERIODS_UM["edge"]): configs/m5_period_scan_fine_edge.json.
 """
 
 from __future__ import annotations
@@ -62,8 +64,11 @@ PERIODS_UM = (0.15, 0.17, 0.19, 0.2, 0.21, 0.22, 0.225, 0.23, 0.235, 0.24, 0.245
 
 
 FINE_PERIODS_UM = {
-    "grease": (0.19, 0.2, 0.21, 0.22, 0.23, 0.23396, 0.24, 0.25),
-    "air": (0.21, 0.22, 0.225, 0.2324, 0.235, 0.24),
+    "near": {
+        "grease": (0.19, 0.2, 0.21, 0.22, 0.23, 0.23396, 0.24, 0.25),
+        "air": (0.21, 0.22, 0.225, 0.2324, 0.235, 0.24),
+    },
+    "edge": {"grease": (0.26, 0.28, 0.3), "air": (0.25, 0.26, 0.28, 0.3)},
 }
 
 
@@ -73,7 +78,7 @@ def cmd_periods(args) -> None:
         src = f"configs/m4_lut_opt_early_lyso_{medium}_fine_M9.json"
         lut = json.loads((REPO / src).read_text())["lut"]
         a0, r0 = lut["layer"]["period_um"], lut["layer"]["radius_um"]
-        for a in FINE_PERIODS_UM[medium] if args.fine else PERIODS_UM:
+        for a in FINE_PERIODS_UM[args.fine][medium] if args.fine else PERIODS_UM:
             layer = {**lut["layer"], "period_um": a, "radius_um": round(r0 * a / a0, 6)}
             designs.append(
                 {
@@ -95,6 +100,9 @@ def cmd_periods(args) -> None:
         + (
             "it). Order 7 on a 36 x 8 grid, periods near the optima only (the M4 optima "
             "included), to check sharp features of the 18 x 4 scan."
+            if args.fine == "near"
+            else "it). Order 7 on a 36 x 8 grid, periods just above the optima, to check "
+            "the fall of the early gain seen on the 18 x 4 scan."
             if args.fine
             else "it). Order 7 on the 18 x 4 optimisation grid, as in the spectral check."
         )
@@ -107,7 +115,15 @@ def cmd_periods(args) -> None:
         "n_group": None,
         "chunks": 6,
     }
-    out = REPO / "configs" / f"m5_period_scan{'_fine' if args.fine else ''}.json"
+    out = (
+        REPO
+        / "configs"
+        / {
+            None: "m5_period_scan.json",
+            "near": "m5_period_scan_fine.json",
+            "edge": "m5_period_scan_fine_edge.json",
+        }[args.fine]
+    )
     write(out, cfg)
     print(out.relative_to(REPO), len(designs), "designs")
 
@@ -118,7 +134,7 @@ def main() -> None:
     r = sub.add_parser("restarts")
     r.add_argument("--seed", type=int, default=20261017)
     r.add_argument("--steps", type=int, default=40)
-    sub.add_parser("periods").add_argument("--fine", action="store_true")
+    sub.add_parser("periods").add_argument("--fine", choices=("near", "edge"))
     args = ap.parse_args()
     {"restarts": cmd_restarts, "periods": cmd_periods}[args.cmd](args)
 
