@@ -1276,8 +1276,9 @@ class OrderCheck(Job):
     lookup-table config and solved with the same pixelated-disk path as the table
     (rcwa.solve_phc). Items (design, order, incidence) go to chunks by cost (2M+1)^6.
 
-    Config keys: designs [lookup-table configs under configs/], orders, grid {n_theta,
-    n_phi}, tau_ps, lz_um, n_group (null: n1), chunks."""
+    Config keys: designs [lookup-table configs under configs/, or inline objects with
+    the same "lut" block, as in a period scan], orders, grid {n_theta, n_phi}, tau_ps,
+    lz_um, n_group (null: n1), chunks."""
 
     name = "ordercheck"
 
@@ -1285,6 +1286,9 @@ class OrderCheck(Job):
     def _designs(cfg: dict[str, Any]) -> list[dict[str, Any]]:
         designs = []
         for path in cfg["designs"]:
+            if isinstance(path, dict):
+                designs.append({"config": "(inline)", **path["lut"]})
+                continue
             p = (_REPO / path).resolve()
             if _REPO / "configs" not in p.parents:
                 raise ValueError(f"design config must live under configs/: {path}")

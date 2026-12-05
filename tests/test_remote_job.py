@@ -231,6 +231,24 @@ def test_ordercheck_with_invisible_pillars_reproduces_the_bare_face(tmp_path, mo
             assert v[k] == pytest.approx(d["bare_same_grid"][k], rel=1e-10)
 
 
+def test_ordercheck_inline_design_matches_the_same_design_from_its_config(tmp_path) -> None:
+    """A design given inline (period scan) must give exactly the numbers of the same
+    design read from its lookup-table config."""
+    from phcscint.jobs import JOBS, Deadline
+
+    lut = json.loads((REPO / "configs" / "smoke_lut.json").read_text())
+    cfg = json.loads((REPO / "configs" / "smoke_ordercheck.json").read_text())
+    inline = {**cfg, "designs": [{"lut": {**lut["lut"], "label": "inline"}}]}
+    job = JOBS["ordercheck"]
+    for c, d in ((cfg, tmp_path / "file"), (inline, tmp_path / "inline")):
+        d.mkdir()
+        assert job.run(c, 0, 1, d, Deadline(60)) is True
+    (a,) = job.merge(cfg, [tmp_path / "file"], tmp_path / "file")["designs"]
+    (b,) = job.merge(inline, [tmp_path / "inline"], tmp_path / "inline")["designs"]
+    assert b["config"] == "(inline)" and b["label"] == "inline"
+    assert a["by_order"] == b["by_order"] and a["bare_same_grid"] == b["bare_same_grid"]
+
+
 def test_spectral_job_agrees_with_the_order_check_at_the_design_wavelength(tmp_path) -> None:
     """Same design, order and grid: at the table's own wavelength (420 nm) the spectral
     job must reproduce the order check exactly; at 400 nm it must differ."""

@@ -6,6 +6,11 @@ restarts: python scripts/make_m5_configs.py restarts [--seed 20261017] [--steps 
           configs/m5_opt_<medium>_early_restarts.json for grease and air. The same
           three starts are used for both media. Distances to the M4 starts are printed
           (in units of the bound widths) to show that the new starts are different.
+periods:  python scripts/make_m5_configs.py periods
+          Period scan of the two early-photon optima (grease, air): the fill factor and
+          the height stay at the optimum, the period runs over PERIODS_UM (dense near
+          lambda/n_LYSO = 0.232 um, where both optima sit). Order 7 on the 18 x 4
+          optimisation grid, as in the spectral check: configs/m5_period_scan.json.
 """
 
 from __future__ import annotations
@@ -49,14 +54,50 @@ def cmd_restarts(args) -> None:
         print(out.relative_to(REPO))
 
 
+PERIODS_UM = (0.15, 0.17, 0.19, 0.2, 0.21, 0.22, 0.225, 0.23, 0.235, 0.24, 0.245, 0.25,
+              0.26, 0.28, 0.3, 0.35, 0.4, 0.45, 0.5, 0.56)  # fmt: skip
+
+
+def cmd_periods(args) -> None:
+    designs = []
+    for medium in ("grease", "air"):
+        src = f"configs/m4_lut_opt_early_lyso_{medium}_fine_M9.json"
+        lut = json.loads((REPO / src).read_text())["lut"]
+        a0, r0 = lut["layer"]["period_um"], lut["layer"]["radius_um"]
+        for a in PERIODS_UM:
+            layer = {**lut["layer"], "period_um": a, "radius_um": round(r0 * a / a0, 6)}
+            designs.append({"lut": {**lut, "layer": layer, "label": f"{medium}_a{a:.3f}"}})
+        print(
+            f"{medium}: fill {3.141592653589793 * r0**2 / a0**2:.4f}, "
+            f"height {lut['layer']['height_um']} um, optimum period {a0} um ({src})"
+        )
+    cfg = {
+        "description": "M5 period scan of the two early-photon optima (M4, grease and air): "
+        "fill factor and height fixed at the optimum, period varied (radius scaled with "
+        "it). Order 7 on the 18 x 4 optimisation grid, as in the spectral check. Run with "
+        "the ordercheck job.",
+        "designs": designs,
+        "orders": [7],
+        "grid": {"n_theta": 18, "n_phi": 4},
+        "tau_ps": 100,
+        "lz_um": 20000,
+        "n_group": None,
+        "chunks": 6,
+    }
+    out = REPO / "configs" / "m5_period_scan.json"
+    write(out, cfg)
+    print(out.relative_to(REPO), len(designs), "designs")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("restarts")
     r.add_argument("--seed", type=int, default=20261017)
     r.add_argument("--steps", type=int, default=40)
+    sub.add_parser("periods")
     args = ap.parse_args()
-    {"restarts": cmd_restarts}[args.cmd](args)
+    {"restarts": cmd_restarts, "periods": cmd_periods}[args.cmd](args)
 
 
 if __name__ == "__main__":

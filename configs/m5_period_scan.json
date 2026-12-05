@@ -1,0 +1,816 @@
+{
+  "description": "M5 period scan of the two early-photon optima (M4, grease and air): fill factor and height fixed at the optimum, period varied (radius scaled with it). Order 7 on the 18 x 4 optimisation grid, as in the spectral check. Run with the ordercheck job.",
+  "designs": [
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.15,
+          "radius_um": 0.029005,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.150"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.17,
+          "radius_um": 0.032872,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.170"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.19,
+          "radius_um": 0.03674,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.190"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.2,
+          "radius_um": 0.038673,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.200"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.21,
+          "radius_um": 0.040607,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.210"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.22,
+          "radius_um": 0.042541,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.220"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.225,
+          "radius_um": 0.043507,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.225"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.23,
+          "radius_um": 0.044474,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.230"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.235,
+          "radius_um": 0.045441,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.235"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.24,
+          "radius_um": 0.046408,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.240"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.245,
+          "radius_um": 0.047375,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.245"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.25,
+          "radius_um": 0.048342,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.250"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.26,
+          "radius_um": 0.050275,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.260"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.28,
+          "radius_um": 0.054143,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.280"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.3,
+          "radius_um": 0.05801,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.300"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.35,
+          "radius_um": 0.067678,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.350"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.4,
+          "radius_um": 0.077347,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.400"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.45,
+          "radius_um": 0.087015,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.450"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.5,
+          "radius_um": 0.096683,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.500"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.56,
+          "radius_um": 0.108285,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.560"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.15,
+          "radius_um": 0.042173,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.150"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.17,
+          "radius_um": 0.047796,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.170"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.19,
+          "radius_um": 0.053419,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.190"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.2,
+          "radius_um": 0.056231,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.200"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.21,
+          "radius_um": 0.059042,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.210"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.22,
+          "radius_um": 0.061854,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.220"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.225,
+          "radius_um": 0.063259,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.225"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.23,
+          "radius_um": 0.064665,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.230"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.235,
+          "radius_um": 0.066071,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.235"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.24,
+          "radius_um": 0.067477,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.240"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.245,
+          "radius_um": 0.068883,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.245"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.25,
+          "radius_um": 0.070288,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.250"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.26,
+          "radius_um": 0.0731,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.260"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.28,
+          "radius_um": 0.078723,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.280"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.3,
+          "radius_um": 0.084346,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.300"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.35,
+          "radius_um": 0.098404,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.350"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.4,
+          "radius_um": 0.112461,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.400"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.45,
+          "radius_um": 0.126519,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.450"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.5,
+          "radius_um": 0.140577,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.500"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.56,
+          "radius_um": 0.157446,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.560"
+      }
+    }
+  ],
+  "orders": [
+    7
+  ],
+  "grid": {
+    "n_theta": 18,
+    "n_phi": 4
+  },
+  "tau_ps": 100,
+  "lz_um": 20000,
+  "n_group": null,
+  "chunks": 6
+}
