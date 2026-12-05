@@ -11,6 +11,9 @@ periods:  python scripts/make_m5_configs.py periods
           the height stay at the optimum, the period runs over PERIODS_UM (dense near
           lambda/n_LYSO = 0.232 um, where both optima sit). Order 7 on the 18 x 4
           optimisation grid, as in the spectral check: configs/m5_period_scan.json.
+          --fine: the periods near both optima (FINE_PERIODS_UM, the M4 optima included)
+          on a 36 x 8 grid, to tell sharp angular features of the coarse grid from real
+          ones: configs/m5_period_scan_fine.json.
 """
 
 from __future__ import annotations
@@ -58,33 +61,53 @@ PERIODS_UM = (0.15, 0.17, 0.19, 0.2, 0.21, 0.22, 0.225, 0.23, 0.235, 0.24, 0.245
               0.26, 0.28, 0.3, 0.35, 0.4, 0.45, 0.5, 0.56)  # fmt: skip
 
 
+FINE_PERIODS_UM = {
+    "grease": (0.19, 0.2, 0.21, 0.22, 0.23, 0.23396, 0.24, 0.25),
+    "air": (0.21, 0.22, 0.225, 0.2324, 0.235, 0.24),
+}
+
+
 def cmd_periods(args) -> None:
     designs = []
     for medium in ("grease", "air"):
         src = f"configs/m4_lut_opt_early_lyso_{medium}_fine_M9.json"
         lut = json.loads((REPO / src).read_text())["lut"]
         a0, r0 = lut["layer"]["period_um"], lut["layer"]["radius_um"]
-        for a in PERIODS_UM:
+        for a in FINE_PERIODS_UM[medium] if args.fine else PERIODS_UM:
             layer = {**lut["layer"], "period_um": a, "radius_um": round(r0 * a / a0, 6)}
-            designs.append({"lut": {**lut, "layer": layer, "label": f"{medium}_a{a:.3f}"}})
+            designs.append(
+                {
+                    "lut": {
+                        **lut,
+                        "layer": layer,
+                        "label": f"{medium}_a{a:.{5 if args.fine else 3}f}",
+                    }
+                }
+            )
         print(
             f"{medium}: fill {3.141592653589793 * r0**2 / a0**2:.4f}, "
             f"height {lut['layer']['height_um']} um, optimum period {a0} um ({src})"
         )
+    grid = {"n_theta": 36, "n_phi": 8} if args.fine else {"n_theta": 18, "n_phi": 4}
     cfg = {
         "description": "M5 period scan of the two early-photon optima (M4, grease and air): "
         "fill factor and height fixed at the optimum, period varied (radius scaled with "
-        "it). Order 7 on the 18 x 4 optimisation grid, as in the spectral check. Run with "
-        "the ordercheck job.",
+        + (
+            "it). Order 7 on a 36 x 8 grid, periods near the optima only (the M4 optima "
+            "included), to check sharp features of the 18 x 4 scan."
+            if args.fine
+            else "it). Order 7 on the 18 x 4 optimisation grid, as in the spectral check."
+        )
+        + " Run with the ordercheck job.",
         "designs": designs,
         "orders": [7],
-        "grid": {"n_theta": 18, "n_phi": 4},
+        "grid": grid,
         "tau_ps": 100,
         "lz_um": 20000,
         "n_group": None,
         "chunks": 6,
     }
-    out = REPO / "configs" / "m5_period_scan.json"
+    out = REPO / "configs" / f"m5_period_scan{'_fine' if args.fine else ''}.json"
     write(out, cfg)
     print(out.relative_to(REPO), len(designs), "designs")
 
@@ -95,7 +118,7 @@ def main() -> None:
     r = sub.add_parser("restarts")
     r.add_argument("--seed", type=int, default=20261017)
     r.add_argument("--steps", type=int, default=40)
-    sub.add_parser("periods")
+    sub.add_parser("periods").add_argument("--fine", action="store_true")
     args = ap.parse_args()
     {"restarts": cmd_restarts, "periods": cmd_periods}[args.cmd](args)
 
