@@ -1,0 +1,176 @@
+{
+  "description": "M5 period scan of the two early-photon optima (M4, grease and air): fill factor and height fixed at the optimum, period varied (radius scaled with it). Order 7 on a 72 x 16 grid: the M4 optima and the periods that compete with them on the 36 x 8 grid. Run with the ordercheck job.",
+  "designs": [
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.22,
+          "radius_um": 0.042541,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.22000"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "grease",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.23396,
+          "radius_um": 0.04524,
+          "height_um": 0.21728,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "grease_a0.23396"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.22,
+          "radius_um": 0.061854,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.22000"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.2324,
+          "radius_um": 0.06534,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.23240"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.26,
+          "radius_um": 0.0731,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.26000"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.28,
+          "radius_um": 0.078723,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.28000"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.3,
+          "radius_um": 0.084346,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.30000"
+      }
+    },
+    {
+      "lut": {
+        "n1": "LYSO",
+        "n2": "air",
+        "wavelength_um": "LYSO-peak",
+        "layer": {
+          "period_um": 0.35,
+          "radius_um": 0.098404,
+          "height_um": 0.266,
+          "n_pillar": "Si3N4-Luke2015"
+        },
+        "order": 9,
+        "n_grid": 256,
+        "theta_step_deg": 1.0,
+        "phi_step_deg": 5.0,
+        "window": "auto",
+        "edge_sharpness": 1000.0,
+        "label": "air_a0.35000"
+      }
+    }
+  ],
+  "orders": [
+    7
+  ],
+  "grid": {
+    "n_theta": 72,
+    "n_phi": 16
+  },
+  "tau_ps": 100,
+  "lz_um": 20000,
+  "n_group": null,
+  "chunks": 6
+}

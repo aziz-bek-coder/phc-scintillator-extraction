@@ -16,6 +16,10 @@ periods:  python scripts/make_m5_configs.py periods
           grid from real ones: configs/m5_period_scan_fine.json.
           --fine edge: the same check just above the optima, where the coarse early gain
           falls (FINE_PERIODS_UM["edge"]): configs/m5_period_scan_fine_edge.json.
+          --fine dense: a 72 x 16 grid, because 36 x 8 still misses the M4 fine table
+          of the air optimum by 1.4 points (grease agrees within 0.1): the air periods
+          that compete with the optimum and two grease periods
+          (configs/m5_period_scan_dense.json).
 """
 
 from __future__ import annotations
@@ -69,6 +73,7 @@ FINE_PERIODS_UM = {
         "air": (0.21, 0.22, 0.225, 0.2324, 0.235, 0.24),
     },
     "edge": {"grease": (0.26, 0.28, 0.3), "air": (0.25, 0.26, 0.28, 0.3)},
+    "dense": {"grease": (0.22, 0.23396), "air": (0.22, 0.2324, 0.26, 0.28, 0.3, 0.35)},
 }
 
 
@@ -93,7 +98,8 @@ def cmd_periods(args) -> None:
             f"{medium}: fill {3.141592653589793 * r0**2 / a0**2:.4f}, "
             f"height {lut['layer']['height_um']} um, optimum period {a0} um ({src})"
         )
-    grid = {"n_theta": 36, "n_phi": 8} if args.fine else {"n_theta": 18, "n_phi": 4}
+    grid = {None: (18, 4), "near": (36, 8), "edge": (36, 8), "dense": (72, 16)}[args.fine]
+    grid = {"n_theta": grid[0], "n_phi": grid[1]}
     cfg = {
         "description": "M5 period scan of the two early-photon optima (M4, grease and air): "
         "fill factor and height fixed at the optimum, period varied (radius scaled with "
@@ -103,6 +109,9 @@ def cmd_periods(args) -> None:
             if args.fine == "near"
             else "it). Order 7 on a 36 x 8 grid, periods just above the optima, to check "
             "the fall of the early gain seen on the 18 x 4 scan."
+            if args.fine == "edge"
+            else "it). Order 7 on a 72 x 16 grid: the M4 optima and the periods that "
+            "compete with them on the 36 x 8 grid."
             if args.fine
             else "it). Order 7 on the 18 x 4 optimisation grid, as in the spectral check."
         )
@@ -122,6 +131,7 @@ def cmd_periods(args) -> None:
             None: "m5_period_scan.json",
             "near": "m5_period_scan_fine.json",
             "edge": "m5_period_scan_fine_edge.json",
+            "dense": "m5_period_scan_dense.json",
         }[args.fine]
     )
     write(out, cfg)
@@ -134,7 +144,7 @@ def main() -> None:
     r = sub.add_parser("restarts")
     r.add_argument("--seed", type=int, default=20261017)
     r.add_argument("--steps", type=int, default=40)
-    sub.add_parser("periods").add_argument("--fine", choices=("near", "edge"))
+    sub.add_parser("periods").add_argument("--fine", choices=("near", "edge", "dense"))
     args = ap.parse_args()
     {"restarts": cmd_restarts, "periods": cmd_periods}[args.cmd](args)
 
