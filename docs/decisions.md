@@ -179,7 +179,7 @@ actions"), so a workflow that references an action by tag fails instead of runni
 Runner: GitHub-hosted, 2 vCPU AMD EPYC 9V74 (private-repository runner), torch on 2
 threads. Reference pillar lattice, θ = 60°, φ = 30°, complex128, n_grid 256, median of
 3 repeats (spread under 1 %); numbers in `results/benchmark-38798175139.json`, figure
-`docs/figures/benchmark_rcwa_remote.png`.
+`docs/figures/rcwa_benchmark.png`.
 
 | Order M | Harmonics | Forward solve | Backward pass |
 |---|---|---|---|
@@ -321,6 +321,26 @@ enabled.
   the best period found.
 - Designs are written inline in the scan configs (ordercheck job) instead of one
   lookup-table config per period, to keep 69 designs out of configs/.
+
+## 2026-12-06 — One figure style, figures redrawn from run outputs
+- Aziz found the figures not good enough for the note: default matplotlib look,
+  bookkeeping (commits, run IDs, milestone names) in titles, colours that changed
+  meaning between figures, PNG only.
+- Every figure now uses `src/phcscint/figstyle.py`: journal widths (3.4 / 7.0 in),
+  serif 8 pt text, ticks inside, no grid, panel letters, no titles. Each design keeps
+  one colour and line style everywhere: bare face black dashed, reference PhC blue,
+  early-photon design orange, single-pass design aqua dash-dot. The three hues are the
+  validated reference categorical palette (colour-vision check passed for all pairs);
+  line style is the second encoding. Ordered series (incidences, grids, wraps) use one
+  sequential blue ramp. PDF for the note, PNG at 300 dpi for GitHub. Run IDs and the
+  commit are in the file metadata, not in the picture.
+- The remote jobs' own merge figures stay as diagnostics in the run artifacts.
+  `scripts/redraw_job_figures.py` redraws the documented figures from the same merged
+  outputs; no number is recomputed.
+- The step-by-step optimisation histories of most runs expired with their artifacts, so
+  the five optimiser-trace figures were replaced by one figure from the run summaries
+  (start, end and gain of every run): `optimisation_starts`. The two RCWA benchmarks and
+  the two coarse-table figures were merged into one figure each.
 
 ## Open
 - Group index of LYSO at 420 nm: no dispersion source found (docs/references.md);

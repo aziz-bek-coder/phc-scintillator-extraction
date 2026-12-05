@@ -1,6 +1,6 @@
 """Flat interface: analytic Fresnel vs torcwa zero-order RCWA (derivation 02, 2g).
 
-Produces results/m1_fresnel_vs_rcwa.json and docs/figures/m1_fresnel_vs_rcwa.png.
+Produces results/m1_fresnel_vs_rcwa.json and docs/figures/m1_fresnel_vs_rcwa.pdf/.png.
 Run: python scripts/fresnel_vs_rcwa.py
 """
 
@@ -11,13 +11,13 @@ import math
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 from phcscint import analytic  # noqa: E402
+from phcscint import figstyle as fs  # noqa: E402
 from phcscint.fresnel import brewster_angle, fresnel_power  # noqa: E402
 from phcscint.materials import BGO, LYSO, N_AIR, N_GREASE  # noqa: E402
-from phcscint.provenance import FIGURES_DIR, git_commit, save_results  # noqa: E402
+from phcscint.provenance import git_commit, save_results  # noqa: E402
 from phcscint.rcwa import flat_interface_sweep  # noqa: E402
 
 PAIRS = [
@@ -32,7 +32,8 @@ def main() -> None:
     print(f"commit {git_commit()}")
     thetas = np.radians(np.linspace(0.0, 89.5, N_THETA))
     summary = []
-    fig, axes = plt.subplots(1, len(PAIRS), figsize=(4.2 * len(PAIRS), 3.6), sharey=True)
+    fig, axes = fs.figure(fs.TWO_COLUMN_IN, 2.4, ncols=len(PAIRS), sharey=True)
+    axes = axes[0]
     for ax, (name, n1, n2, lam) in zip(axes, PAIRS, strict=True):
         Rs, Rp, Ts, Tp = fresnel_power(n1, n2, thetas)
         rc = flat_interface_sweep(n1, n2, lam, thetas, phi=math.radians(20.0))
@@ -77,37 +78,31 @@ def main() -> None:
             f"eta1^F(grid)={100 * eta_fresnel_rcwa:.3f}%"
         )
         deg = np.degrees(thetas)
-        ax.plot(deg, Rs, "-", lw=2, label="R_s Fresnel")
-        ax.plot(deg, Rp, "-", lw=2, label="R_p Fresnel")
-        ax.plot(deg, Ts, "-", lw=2, label="T_s Fresnel")
-        ax.plot(deg, Tp, "-", lw=2, label="T_p Fresnel")
-        ax.plot(
-            deg[::6],
-            rc["R_s"][::6],
-            "o",
-            ms=3,
-            mfc="none",
-            color="k",
-            label="torcwa (every 6th pt)",
-        )
-        ax.plot(deg[::6], rc["R_p"][::6], "o", ms=3, mfc="none", color="k")
-        ax.plot(deg[::6], rc["T_s"][::6], "o", ms=3, mfc="none", color="k")
-        ax.plot(deg[::6], rc["T_p"][::6], "o", ms=3, mfc="none", color="k")
-        ax.axvline(row["critical_deg"], color="grey", ls=":", lw=1)
-        ax.set_title(f"{name}  (n1={n1}, n2={n2})", fontsize=10)
-        ax.set_xlabel("angle of incidence in scintillator [deg]")
+        for y, ls, lab in ((Rs, "-", "$R_s$"), (Rp, "--", "$R_p$"), (Ts, "-", "$T_s$"),
+                           (Tp, "--", "$T_p$")):  # fmt: skip
+            pol = {"-": "s", "--": "p"}[ls]
+            ax.plot(deg, y, color=fs.INK, ls=ls, lw=0.9,
+                    label=f"Fresnel, {pol} polarisation" if "R" in lab else None)  # fmt: skip
+        for i, k in enumerate(("R_s", "R_p", "T_s", "T_p")):
+            ax.plot(deg[::6], rc[k][::6], "o", ms=3, mfc="none", mew=0.7,
+                    color=fs.DESIGNS["reference"][1],
+                    label="RCWA, zeroth order" if i == 0 else None)  # fmt: skip
+        ax.text(5, Ts[0] - 0.06, "$T$", va="top")
+        ax.text(5, Rs[0] + 0.04, "$R$", va="bottom")
+        fs.reference_line(ax, x=row["critical_deg"])
+        ax.text(row["critical_deg"], 0.5, r" $\theta_c$", color=fs.MUTED, fontsize=7)
+        medium = name.replace("->", "→")
+        right = row["critical_deg"] < 45  # put the label where the panel is empty
+        ax.text(0.97 if right else 0.05, 0.8 if right else 0.5,
+                f"{medium}\n$n_1$ = {n1}, $n_2$ = {n2}", fontsize=7, transform=ax.transAxes,
+                ha="right" if right else "left", va="center")  # fmt: skip
+        ax.set_xlabel(r"angle of incidence $\theta$ (deg)")
         ax.set_xlim(0, 90)
+        ax.set_ylim(-0.02, 1.02)
     axes[0].set_ylabel("power coefficient")
-    axes[0].legend(fontsize=7, loc="center left")
-    fig.suptitle(
-        f"Flat interface: analytic Fresnel vs torcwa order [0,0]   (commit {git_commit()})",
-        fontsize=9,
-    )
-    fig.tight_layout()
-    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-    out = FIGURES_DIR / "m1_fresnel_vs_rcwa.png"
-    fig.savefig(out, dpi=130)
-    print(f"saved {out}")
+    axes[-1].legend(loc="center right", bbox_to_anchor=(1.0, 0.36))
+    fs.panel_labels(axes)
+    fs.save(fig, "m1_fresnel_vs_rcwa", "scripts/fresnel_vs_rcwa.py (torcwa, flat layer)")
     path = save_results("m1_fresnel_vs_rcwa", {"azimuth_deg": 20.0, "cases": summary})
     print(f"saved {path}")
 

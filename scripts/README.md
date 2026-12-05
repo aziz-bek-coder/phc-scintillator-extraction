@@ -18,6 +18,11 @@ Light scripts that read downloaded remote results (seconds; M4):
   with and without side-wall losses (eq. 1a), and the Monte Carlo against them.
 - `plot_angular_transmission.py`, `key_figure.py`: the M4 figures.
 
+Figures (all in the style of `src/phcscint/figstyle.py`, PDF + PNG, run IDs and commit in
+the file metadata; `make_figures.py` runs them all):
+- `redraw_job_figures.py`: redraws the remote jobs' figures from their merged outputs.
+- `m5_period_scan.py`: the M5 period scan.
+
 Heavy work runs on GitHub Actions through `remote_job.py` (jobs in
 `src/phcscint/jobs.py`, configs in `configs/`):
 
@@ -36,5 +41,6 @@ gh run watch <run-id>
 gh run download <run-id> -D results/<job>/<run-id>/
 ```
 
-The small `summary.json` of a run is copied to `results/<job>-<run-id>.json` and its
-figure to `docs/figures/` when the numbers are quoted in the docs.
+The small `summary.json` of a run is copied to `results/<job>-<run-id>.json` when its
+numbers are quoted in the docs. The figure a job draws when it merges is a diagnostic;
+the figure in `docs/figures/` is redrawn from the same outputs by `redraw_job_figures.py`.

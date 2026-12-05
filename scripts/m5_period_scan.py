@@ -30,11 +30,7 @@ from __future__ import annotations
 import argparse
 import json
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-
+from phcscint import figstyle as fs
 from phcscint import materials as m
 from phcscint.provenance import REPO_ROOT, git_commit, save_results
 
@@ -103,7 +99,8 @@ def m4_tables() -> dict:
 
 def plot(data: dict) -> None:
     lam, n1 = m.LYSO.wavelength_um, m.LYSO.n
-    fig, axes = plt.subplots(2, 2, figsize=(10, 6.4), sharex=True)
+    fig, axes = fs.figure(fs.TWO_COLUMN_IN, 4.2, nrows=2, ncols=2, sharex=True)
+    colors = dict(zip(STYLE, fs.sequential(len(STYLE)), strict=True))
     for col, medium in enumerate(("grease", "air")):
         for row, key in enumerate(("gain_early", "gain_single_pass")):
             ax = axes[row, col]
@@ -111,32 +108,29 @@ def plot(data: dict) -> None:
                 rows = scan["media"][medium]
                 g = scan["grid"]
                 ax.plot([r["period_um"] for r in rows], [100 * r[key] for r in rows],
-                        STYLE[name][0], color=STYLE[name][1], ms=4, lw=1,
-                        label=f"{g['n_theta']} × {g['n_phi']} grid")  # fmt: skip
+                        marker=STYLE[name][0][0], color=colors[name], ms=3.5, lw=0.9,
+                        label=rf"{g['n_theta']} $\times$ {g['n_phi']} angle grid")  # fmt: skip
             t = data["m4_fine_tables"][medium]
-            ax.plot(t["period_um"], 100 * t[key], "k*", ms=10,
-                    label="M4 fine table (1° × 5°, order 9)")  # fmt: skip
-            for x, txt in ((lam / n1, "λ/n₁"), (lam / N2[medium], "λ/n₂")):
+            ax.plot(t["period_um"], 100 * t[key], "*", color=fs.DESIGNS["early"][1], ms=9,
+                    mec=fs.INK, mew=0.4, ls="none",
+                    label=r"M4 optimum, fine table (1$^\circ \times$ 5$^\circ$)")  # fmt: skip
+            for x, txt in ((lam / n1, r"$\lambda/n_1$"), (lam / N2[medium], r"$\lambda/n_2$")):
                 if x < 0.6:
-                    ax.axvline(x, color="gray", lw=0.8, ls=":")
-                    ax.text(x, 0.03, f" {txt}", transform=ax.get_xaxis_transform(), fontsize=7,
-                            ha="left", va="bottom", color="gray")  # fmt: skip
-            ax.axhline(0, color="k", lw=0.8)
-            ax.grid(True, alpha=0.3)
-            if row == 0:
-                ax.set_title(f"LYSO → {medium} (n₂ = {N2[medium]}); fill and height of the "
-                             "M4 early-photon optimum", fontsize=9)  # fmt: skip
-            else:
-                ax.set_xlabel("period a [µm]")
-    axes[0, 0].set_ylabel("early photons (100 ps):\ngain over the bare face [%]")
-    axes[1, 0].set_ylabel("single pass:\ngain over the bare face [%]")
-    axes[0, 1].legend(fontsize=7)
+                    fs.reference_line(ax, x=x)
+                    ax.text(x, 0.03, " " + txt, transform=ax.get_xaxis_transform(),
+                            fontsize=7, color=fs.MUTED)  # fmt: skip
+            fs.zero_line(ax)
+            if row == 1:
+                ax.set_xlabel(r"lattice period $a$ ($\mu$m)")
+        axes[0, col].set_title(f"LYSO → {medium} ($n_2$ = {N2[medium]})")
+    axes[0, 0].set_ylabel("early-photon gain (%)")
+    axes[1, 0].set_ylabel("single-pass gain (%)")
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside upper center", ncol=4)
+    fs.panel_labels(axes)
     runs = ", ".join(r for s in data["scans"].values() for r in s["runs"])
-    fig.suptitle(f"Period scan, order {data['order']} (runs {runs})", fontsize=9)
-    fig.tight_layout()
-    out = REPO_ROOT / "docs" / "figures" / "m5_period_scan.png"
-    fig.savefig(out, dpi=130)
-    print(out.relative_to(REPO_ROOT))
+    fs.save(fig, "m5_period_scan", f"ordercheck runs {runs}, order {data['order']}; "
+            "results/m5_period_scan.json; scripts/m5_period_scan.py")  # fmt: skip
 
 
 def main() -> None:

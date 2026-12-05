@@ -3,7 +3,8 @@ compute constraints). The geometry is a placeholder square lattice of TiO2-like
 pillars (n = 2.5, period 0.45 um, radius 0.15 um, height 0.30 um) on LYSO into air at
 theta = 40 deg, phi = 20 deg. It is NOT the reference design; it only sizes the grids.
 
-Produces results/m1_rcwa_benchmark.json and docs/figures/m1_rcwa_benchmark.png.
+Produces results/m1_rcwa_benchmark.json; scripts/redraw_job_figures.py draws it
+(docs/figures/rcwa_benchmark, next to the runner benchmark).
 Run: python scripts/benchmark_rcwa.py [--orders 3 5 7 9 11] [--dtypes c128]
 """
 
@@ -14,15 +15,11 @@ import math
 import os
 import time
 
-import matplotlib
+import torch
+import torcwa
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import torch  # noqa: E402
-import torcwa  # noqa: E402
-
-from phcscint.materials import LYSO, N_AIR  # noqa: E402
-from phcscint.provenance import FIGURES_DIR, git_commit, save_results  # noqa: E402
+from phcscint.materials import LYSO, N_AIR
+from phcscint.provenance import git_commit, save_results
 
 DTYPES = {"c64": torch.complex64, "c128": torch.complex128}
 
@@ -91,22 +88,6 @@ def main() -> None:
                 f"{key:5s} order={order:2d} N={(2 * order + 1) ** 2:4d} t={dt:7.2f}s "
                 f"T_ss(all orders)={t_tot:.5f} rss={_rss_gb():.2f} GB"
             )
-    fig, ax = plt.subplots(figsize=(4.5, 3.4))
-    for key in args.dtypes:
-        sub = [r for r in rows if r["dtype"] == key]
-        ax.plot([r["n_harmonics"] for r in sub], [r["seconds"] for r in sub], "o-", label=key)
-    ax.set_xscale("log")
-    ax.set_yscale("log")
-    ax.set_xlabel("Fourier harmonics (2M+1)^2")
-    ax.set_ylabel("seconds per solve (CPU)")
-    ax.set_title(
-        f"torcwa solve time, placeholder pillar lattice (commit {git_commit()})", fontsize=8
-    )
-    ax.legend()
-    ax.grid(True, which="both", alpha=0.3)
-    fig.tight_layout()
-    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGURES_DIR / "m1_rcwa_benchmark.png", dpi=130)
     path = save_results(
         "m1_rcwa_benchmark",
         {

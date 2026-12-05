@@ -38,6 +38,15 @@ repository.
 8. **Technical note**: an outline mapping each section to its figures and numbers is in
    [note/outline.md](note/outline.md). The text is yours; I review it when it is ready.
 
+## 2026-12-06 — Figures redrawn for the note
+- All figures in `docs/figures` are redrawn in one style (`src/phcscint/figstyle.py`;
+  docs/decisions.md, 2026-12-06), as PDF and PNG; `python scripts/make_figures.py`
+  regenerates them in about 1.5 minutes. No number changed.
+- Replaced: `benchmark_rcwa_remote` and `m1_rcwa_benchmark` → `rcwa_benchmark`; the two
+  `m2_lut_ref_*_coarse_M7` → `m2_lut_reference`; the five `m4_opt_*` / `m5_opt_*`
+  optimiser traces → `optimisation_starts`. `m3_validation_cdf` now also shows the
+  Monte Carlo − analytic residual in units of σ.
+
 ## M5 (continued, 2026-12-06) — period scan of the early-photon optima
 
 ### Done
@@ -154,7 +163,7 @@ Largest energy error over all solves: 1e-10.
 - The objective is eq. (1) at order 5 on the 18 × 4 grid. Gains are relative to the bare
   face on that grid.
 - Source: `results/m5_restart_check.json`, figures
-  `docs/figures/m5_opt_*_early_restarts.png`.
+  `docs/figures/optimisation_starts.png`.
 
 | Start (a / f / h) | Grease: best gain, final design | Air: best gain, final design |
 |---|---|---|
@@ -306,7 +315,7 @@ objectives are on that same angle grid.
 Sources:
 - `results/optimize-38905901930.json`, `results/optimize-38905905490.json`;
 - `results/optimize-38950528275.json`, `results/m4_opt_air_early_start1_recovered.json`;
-- figures `docs/figures/m4_opt_grease_*.png`.
+- figure `docs/figures/optimisation_starts.png`.
 
 Per-start results:
 - Grease, E(100 ps): the other starts reach 12.96–13.27 %.
@@ -600,7 +609,7 @@ Real-space grid 128 / 256 / 512 at order 9 changes T by at most 0.07 % (grease) 
 0.2 % (air). Energy conserved to 9e-13.
 
 Coarse lookup tables, order 7, θ 2° × φ 5° (`results/lut-38901905525.json`,
-`results/lut-38901911122.json`, figures `docs/figures/m2_lut_ref_lyso_*_coarse_M7.png`):
+`results/lut-38901911122.json`, figure `docs/figures/m2_lut_reference.png`):
 single-pass extraction through the readout face, isotropic emission (derivation 03,
 eq. 9). Energy conserved to 3e-11.
 
