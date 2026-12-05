@@ -1,0 +1,616 @@
+{
+  "provenance": {
+    "git_commit": "8f6b985-dirty",
+    "started_utc": "2026-12-05T19:51:00+00:00",
+    "utc": "2026-12-05T19:51:00+00:00",
+    "python": "3.12.6",
+    "numpy": "2.5.4",
+    "torch": "2.14.1+cpu",
+    "machine": "AMD64"
+  },
+  "order": 7,
+  "scans": {
+    "18x4": {
+      "runs": [
+        "47553061356"
+      ],
+      "order": 7,
+      "grid": {
+        "n_theta": 18,
+        "n_phi": 4
+      },
+      "tau_ps": 100,
+      "max_energy_error": 4.152568289228498e-09,
+      "media": {
+        "grease": [
+          {
+            "period_um": 0.15,
+            "radius_um": 0.029005,
+            "height_um": 0.21728,
+            "gain_early": 0.021981641597412338,
+            "gain_single_pass": 0.03464762031135549
+          },
+          {
+            "period_um": 0.17,
+            "radius_um": 0.032872,
+            "height_um": 0.21728,
+            "gain_early": 0.0350265798767766,
+            "gain_single_pass": 0.05201870435290212
+          },
+          {
+            "period_um": 0.19,
+            "radius_um": 0.03674,
+            "height_um": 0.21728,
+            "gain_early": 0.0392395086423325,
+            "gain_single_pass": 0.061610452936113225
+          },
+          {
+            "period_um": 0.2,
+            "radius_um": 0.038673,
+            "height_um": 0.21728,
+            "gain_early": 0.03960334749539429,
+            "gain_single_pass": 0.061155587770293174
+          },
+          {
+            "period_um": 0.21,
+            "radius_um": 0.040607,
+            "height_um": 0.21728,
+            "gain_early": 0.03266921096477682,
+            "gain_single_pass": 0.05242660720968617
+          },
+          {
+            "period_um": 0.22,
+            "radius_um": 0.042541,
+            "height_um": 0.21728,
+            "gain_early": 0.019631360909728945,
+            "gain_single_pass": 0.03777639109240982
+          },
+          {
+            "period_um": 0.225,
+            "radius_um": 0.043507,
+            "height_um": 0.21728,
+            "gain_early": 0.024321213965843747,
+            "gain_single_pass": 0.042452083588353284
+          },
+          {
+            "period_um": 0.23,
+            "radius_um": 0.044474,
+            "height_um": 0.21728,
+            "gain_early": 0.03210943471694527,
+            "gain_single_pass": 0.052633839205412425
+          },
+          {
+            "period_um": 0.235,
+            "radius_um": 0.045441,
+            "height_um": 0.21728,
+            "gain_early": 0.03757766952508823,
+            "gain_single_pass": 0.05983965171922789
+          },
+          {
+            "period_um": 0.24,
+            "radius_um": 0.046408,
+            "height_um": 0.21728,
+            "gain_early": 0.03838756669678922,
+            "gain_single_pass": 0.06121882178493232
+          },
+          {
+            "period_um": 0.245,
+            "radius_um": 0.047375,
+            "height_um": 0.21728,
+            "gain_early": 0.03278282558330403,
+            "gain_single_pass": 0.05521272496625129
+          },
+          {
+            "period_um": 0.25,
+            "radius_um": 0.048342,
+            "height_um": 0.21728,
+            "gain_early": 0.030428919111652686,
+            "gain_single_pass": 0.05265359586663143
+          },
+          {
+            "period_um": 0.26,
+            "radius_um": 0.050275,
+            "height_um": 0.21728,
+            "gain_early": 0.020882469507877532,
+            "gain_single_pass": 0.04309831960439636
+          },
+          {
+            "period_um": 0.28,
+            "radius_um": 0.054143,
+            "height_um": 0.21728,
+            "gain_early": 0.023320031036529132,
+            "gain_single_pass": 0.04757899652667841
+          },
+          {
+            "period_um": 0.3,
+            "radius_um": 0.05801,
+            "height_um": 0.21728,
+            "gain_early": 0.018031093428951372,
+            "gain_single_pass": 0.04110749610890352
+          },
+          {
+            "period_um": 0.35,
+            "radius_um": 0.067678,
+            "height_um": 0.21728,
+            "gain_early": 0.026063135203433285,
+            "gain_single_pass": 0.05619616955568296
+          },
+          {
+            "period_um": 0.4,
+            "radius_um": 0.077347,
+            "height_um": 0.21728,
+            "gain_early": 0.01843969121808886,
+            "gain_single_pass": 0.05117477615946253
+          },
+          {
+            "period_um": 0.45,
+            "radius_um": 0.087015,
+            "height_um": 0.21728,
+            "gain_early": 0.0020285079434256836,
+            "gain_single_pass": 0.03832183464835248
+          },
+          {
+            "period_um": 0.5,
+            "radius_um": 0.096683,
+            "height_um": 0.21728,
+            "gain_early": 0.015566490502372687,
+            "gain_single_pass": 0.05946260952712645
+          },
+          {
+            "period_um": 0.56,
+            "radius_um": 0.108285,
+            "height_um": 0.21728,
+            "gain_early": 0.007989950197105689,
+            "gain_single_pass": 0.05276121171356429
+          }
+        ],
+        "air": [
+          {
+            "period_um": 0.15,
+            "radius_um": 0.042173,
+            "height_um": 0.266,
+            "gain_early": 0.05034018096524706,
+            "gain_single_pass": 0.04922904878594658
+          },
+          {
+            "period_um": 0.17,
+            "radius_um": 0.047796,
+            "height_um": 0.266,
+            "gain_early": 0.05555988290770242,
+            "gain_single_pass": 0.06815852423278801
+          },
+          {
+            "period_um": 0.19,
+            "radius_um": 0.053419,
+            "height_um": 0.266,
+            "gain_early": 0.0463212395363124,
+            "gain_single_pass": 0.06695359013437296
+          },
+          {
+            "period_um": 0.2,
+            "radius_um": 0.056231,
+            "height_um": 0.266,
+            "gain_early": 0.0510063216657517,
+            "gain_single_pass": 0.0806539995286033
+          },
+          {
+            "period_um": 0.21,
+            "radius_um": 0.059042,
+            "height_um": 0.266,
+            "gain_early": 0.06700892713993034,
+            "gain_single_pass": 0.11052563488965039
+          },
+          {
+            "period_um": 0.22,
+            "radius_um": 0.061854,
+            "height_um": 0.266,
+            "gain_early": 0.0714404372365256,
+            "gain_single_pass": 0.12433814169936608
+          },
+          {
+            "period_um": 0.225,
+            "radius_um": 0.063259,
+            "height_um": 0.266,
+            "gain_early": 0.07352769999172093,
+            "gain_single_pass": 0.12924172203419437
+          },
+          {
+            "period_um": 0.23,
+            "radius_um": 0.064665,
+            "height_um": 0.266,
+            "gain_early": 0.0698251111198811,
+            "gain_single_pass": 0.12651094839367083
+          },
+          {
+            "period_um": 0.235,
+            "radius_um": 0.066071,
+            "height_um": 0.266,
+            "gain_early": 0.07179903469946436,
+            "gain_single_pass": 0.13484448359530044
+          },
+          {
+            "period_um": 0.24,
+            "radius_um": 0.067477,
+            "height_um": 0.266,
+            "gain_early": 0.0600075679429235,
+            "gain_single_pass": 0.12730536819432015
+          },
+          {
+            "period_um": 0.245,
+            "radius_um": 0.068883,
+            "height_um": 0.266,
+            "gain_early": 0.060508954074201426,
+            "gain_single_pass": 0.13242572808201647
+          },
+          {
+            "period_um": 0.25,
+            "radius_um": 0.070288,
+            "height_um": 0.266,
+            "gain_early": 0.04087707754054293,
+            "gain_single_pass": 0.11918371304564412
+          },
+          {
+            "period_um": 0.26,
+            "radius_um": 0.0731,
+            "height_um": 0.266,
+            "gain_early": 0.0118933598931652,
+            "gain_single_pass": 0.09989987633009023
+          },
+          {
+            "period_um": 0.28,
+            "radius_um": 0.078723,
+            "height_um": 0.266,
+            "gain_early": 0.019394324946863772,
+            "gain_single_pass": 0.14338586831796052
+          },
+          {
+            "period_um": 0.3,
+            "radius_um": 0.084346,
+            "height_um": 0.266,
+            "gain_early": 0.026792583875148823,
+            "gain_single_pass": 0.2058929990925229
+          },
+          {
+            "period_um": 0.35,
+            "radius_um": 0.098404,
+            "height_um": 0.266,
+            "gain_early": 0.02207528304077111,
+            "gain_single_pass": 0.17679687123343757
+          },
+          {
+            "period_um": 0.4,
+            "radius_um": 0.112461,
+            "height_um": 0.266,
+            "gain_early": -0.007778573593587135,
+            "gain_single_pass": 0.15566393754272445
+          },
+          {
+            "period_um": 0.45,
+            "radius_um": 0.126519,
+            "height_um": 0.266,
+            "gain_early": -0.002451884016443029,
+            "gain_single_pass": 0.21330461290329472
+          },
+          {
+            "period_um": 0.5,
+            "radius_um": 0.140577,
+            "height_um": 0.266,
+            "gain_early": -0.017322410927332776,
+            "gain_single_pass": 0.21447053395550664
+          },
+          {
+            "period_um": 0.56,
+            "radius_um": 0.157446,
+            "height_um": 0.266,
+            "gain_early": 0.002236189000947908,
+            "gain_single_pass": 0.2561054951524053
+          }
+        ]
+      },
+      "best_early": {
+        "grease": {
+          "period_um": 0.2,
+          "radius_um": 0.038673,
+          "height_um": 0.21728,
+          "gain_early": 0.03960334749539429,
+          "gain_single_pass": 0.061155587770293174
+        },
+        "air": {
+          "period_um": 0.225,
+          "radius_um": 0.063259,
+          "height_um": 0.266,
+          "gain_early": 0.07352769999172093,
+          "gain_single_pass": 0.12924172203419437
+        }
+      }
+    },
+    "36x8": {
+      "runs": [
+        "47554641833",
+        "47556646785"
+      ],
+      "order": 7,
+      "grid": {
+        "n_theta": 36,
+        "n_phi": 8
+      },
+      "tau_ps": 100,
+      "max_energy_error": 7.316336425589043e-11,
+      "media": {
+        "grease": [
+          {
+            "period_um": 0.19,
+            "radius_um": 0.03674,
+            "height_um": 0.21728,
+            "gain_early": 0.0321410764259944,
+            "gain_single_pass": 0.05199167466588084
+          },
+          {
+            "period_um": 0.2,
+            "radius_um": 0.038673,
+            "height_um": 0.21728,
+            "gain_early": 0.036927174789152195,
+            "gain_single_pass": 0.059543570786908306
+          },
+          {
+            "period_um": 0.21,
+            "radius_um": 0.040607,
+            "height_um": 0.21728,
+            "gain_early": 0.033858995519767676,
+            "gain_single_pass": 0.05594649841620036
+          },
+          {
+            "period_um": 0.22,
+            "radius_um": 0.042541,
+            "height_um": 0.21728,
+            "gain_early": 0.037115066854066736,
+            "gain_single_pass": 0.060528865940192134
+          },
+          {
+            "period_um": 0.23,
+            "radius_um": 0.044474,
+            "height_um": 0.21728,
+            "gain_early": 0.03171265847116733,
+            "gain_single_pass": 0.05518844140120094
+          },
+          {
+            "period_um": 0.23396,
+            "radius_um": 0.04524,
+            "height_um": 0.21728,
+            "gain_early": 0.030340262768875137,
+            "gain_single_pass": 0.05331217707430769
+          },
+          {
+            "period_um": 0.24,
+            "radius_um": 0.046408,
+            "height_um": 0.21728,
+            "gain_early": 0.03388219809449122,
+            "gain_single_pass": 0.057416477295160195
+          },
+          {
+            "period_um": 0.25,
+            "radius_um": 0.048342,
+            "height_um": 0.21728,
+            "gain_early": 0.034396140206776504,
+            "gain_single_pass": 0.0598347809679165
+          },
+          {
+            "period_um": 0.26,
+            "radius_um": 0.050275,
+            "height_um": 0.21728,
+            "gain_early": 0.0331522490292564,
+            "gain_single_pass": 0.0597562714423705
+          },
+          {
+            "period_um": 0.28,
+            "radius_um": 0.054143,
+            "height_um": 0.21728,
+            "gain_early": 0.033276865196295136,
+            "gain_single_pass": 0.06284123476718873
+          },
+          {
+            "period_um": 0.3,
+            "radius_um": 0.05801,
+            "height_um": 0.21728,
+            "gain_early": 0.028053729222462964,
+            "gain_single_pass": 0.05730674978643946
+          }
+        ],
+        "air": [
+          {
+            "period_um": 0.21,
+            "radius_um": 0.059042,
+            "height_um": 0.266,
+            "gain_early": 0.08937648002934395,
+            "gain_single_pass": 0.13337567288940488
+          },
+          {
+            "period_um": 0.22,
+            "radius_um": 0.061854,
+            "height_um": 0.266,
+            "gain_early": 0.09374505505875841,
+            "gain_single_pass": 0.1497706509558976
+          },
+          {
+            "period_um": 0.225,
+            "radius_um": 0.063259,
+            "height_um": 0.266,
+            "gain_early": 0.09174608510986437,
+            "gain_single_pass": 0.1530269443536203
+          },
+          {
+            "period_um": 0.2324,
+            "radius_um": 0.06534,
+            "height_um": 0.266,
+            "gain_early": 0.09059224504639074,
+            "gain_single_pass": 0.15857365035140147
+          },
+          {
+            "period_um": 0.235,
+            "radius_um": 0.066071,
+            "height_um": 0.266,
+            "gain_early": 0.08680546951039636,
+            "gain_single_pass": 0.15655570944870845
+          },
+          {
+            "period_um": 0.24,
+            "radius_um": 0.067477,
+            "height_um": 0.266,
+            "gain_early": 0.08598508652352033,
+            "gain_single_pass": 0.16123939927359543
+          },
+          {
+            "period_um": 0.25,
+            "radius_um": 0.070288,
+            "height_um": 0.266,
+            "gain_early": 0.06962582788453608,
+            "gain_single_pass": 0.15739979677282956
+          },
+          {
+            "period_um": 0.26,
+            "radius_um": 0.0731,
+            "height_um": 0.266,
+            "gain_early": 0.07548337110684722,
+            "gain_single_pass": 0.18471190643757263
+          },
+          {
+            "period_um": 0.28,
+            "radius_um": 0.078723,
+            "height_um": 0.266,
+            "gain_early": 0.060574528193006794,
+            "gain_single_pass": 0.20486108676660497
+          },
+          {
+            "period_um": 0.3,
+            "radius_um": 0.084346,
+            "height_um": 0.266,
+            "gain_early": 0.09252343055770651,
+            "gain_single_pass": 0.2914924029419441
+          }
+        ]
+      },
+      "best_early": {
+        "grease": {
+          "period_um": 0.22,
+          "radius_um": 0.042541,
+          "height_um": 0.21728,
+          "gain_early": 0.037115066854066736,
+          "gain_single_pass": 0.060528865940192134
+        },
+        "air": {
+          "period_um": 0.22,
+          "radius_um": 0.061854,
+          "height_um": 0.266,
+          "gain_early": 0.09374505505875841,
+          "gain_single_pass": 0.1497706509558976
+        }
+      }
+    },
+    "72x16": {
+      "runs": [
+        "47557908335"
+      ],
+      "order": 7,
+      "grid": {
+        "n_theta": 72,
+        "n_phi": 16
+      },
+      "tau_ps": 100,
+      "max_energy_error": 9.514233845209219e-11,
+      "media": {
+        "grease": [
+          {
+            "period_um": 0.22,
+            "radius_um": 0.042541,
+            "height_um": 0.21728,
+            "gain_early": 0.026492287477850818,
+            "gain_single_pass": 0.04621419416506911
+          },
+          {
+            "period_um": 0.23396,
+            "radius_um": 0.04524,
+            "height_um": 0.21728,
+            "gain_early": 0.026288916903713044,
+            "gain_single_pass": 0.046836112264903695
+          }
+        ],
+        "air": [
+          {
+            "period_um": 0.22,
+            "radius_um": 0.061854,
+            "height_um": 0.266,
+            "gain_early": 0.08029540465962182,
+            "gain_single_pass": 0.13130708093227628
+          },
+          {
+            "period_um": 0.2324,
+            "radius_um": 0.06534,
+            "height_um": 0.266,
+            "gain_early": 0.07406579933496382,
+            "gain_single_pass": 0.13615459974751776
+          },
+          {
+            "period_um": 0.26,
+            "radius_um": 0.0731,
+            "height_um": 0.266,
+            "gain_early": 0.051026986514781214,
+            "gain_single_pass": 0.15275722023768323
+          },
+          {
+            "period_um": 0.28,
+            "radius_um": 0.078723,
+            "height_um": 0.266,
+            "gain_early": 0.04528221835305013,
+            "gain_single_pass": 0.182277753993918
+          },
+          {
+            "period_um": 0.3,
+            "radius_um": 0.084346,
+            "height_um": 0.266,
+            "gain_early": 0.059389443743678605,
+            "gain_single_pass": 0.24807550216987972
+          },
+          {
+            "period_um": 0.35,
+            "radius_um": 0.098404,
+            "height_um": 0.266,
+            "gain_early": 0.056836838562180025,
+            "gain_single_pass": 0.22644377406469873
+          }
+        ]
+      },
+      "best_early": {
+        "grease": {
+          "period_um": 0.22,
+          "radius_um": 0.042541,
+          "height_um": 0.21728,
+          "gain_early": 0.026492287477850818,
+          "gain_single_pass": 0.04621419416506911
+        },
+        "air": {
+          "period_um": 0.22,
+          "radius_um": 0.061854,
+          "height_um": 0.266,
+          "gain_early": 0.08029540465962182,
+          "gain_single_pass": 0.13130708093227628
+        }
+      }
+    }
+  },
+  "m4_fine_tables": {
+    "grease": {
+      "label": "opt_early_lyso_grease_fine_M9",
+      "lut_run": "38931708295",
+      "period_um": 0.23396,
+      "gain_early": 0.030985507180019356,
+      "gain_single_pass": 0.05327044111329515
+    },
+    "air": {
+      "label": "opt_early_lyso_air_fine_M9",
+      "lut_run": "38949348290",
+      "period_um": 0.2324,
+      "gain_early": 0.07660137479283335,
+      "gain_single_pass": 0.13847572229951832
+    }
+  }
+}

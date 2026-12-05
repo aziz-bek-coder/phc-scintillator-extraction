@@ -7,7 +7,7 @@
 2. Copies the figures drawn by the remote jobs themselves to docs/figures/ under their
    documented names.
 3. Runs the light figure scripts: M1 Fresnel vs RCWA, the M4 angular transmission and
-   the key figure. These stamp the current commit into the figure.
+   the key figure, the M5 period scan. These stamp the current commit into the figure.
 The laptop-era RCWA benchmark (m1_rcwa_benchmark.png) is rerun only with
 --laptop-benchmark: it times the machine it runs on and is superseded by the remote
 benchmark.
@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-RELEASE_TAG = "results-2026-10-17"
+RELEASE_TAG = "results-2026-12-06"
 
 # docs/figures/<name> <- results/<job>/<run>/<file>, drawn by the remote job's merge step
 REMOTE_FIGURES = {
@@ -54,6 +54,13 @@ LIGHT_SCRIPTS = [
         "air:optimised, early photons:38949348290",
     ],
     ["scripts/key_figure.py", "--run", "grease:38936853588", "air:38953882816"],
+    [
+        "scripts/m5_period_scan.py",
+        "--run", "18x4:47553061356",
+        "--run", "36x8:47554641833",
+        "--run", "36x8:47556646785",
+        "--run", "72x16:47557908335",
+    ],  # fmt: skip
 ]
 
 

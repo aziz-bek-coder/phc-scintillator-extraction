@@ -306,9 +306,26 @@ enabled.
 - Threshold check: compared with eq. (1b), the extension of the first-pass model to
   two transit times, so that the 200 ps threshold has a model too.
 
+## 2026-12-06 — Period scan and the angle grid
+- The period scan keeps fill factor and height at the M4 optima and scales the radius
+  with the period, so each point is the same lattice stretched. Order 7, as in the
+  spectral check (order check: within 0.16 % of order 11).
+- The 18 x 4 scan showed structure that a smooth physical quantity should not have (a
+  1.8-point dip with grease between two neighbouring periods). Rather than read it as
+  physics, the scan was repeated on 36 x 8 and 72 x 16 grids. The grid that reproduces
+  the M4 fine table at the optimum is taken as the reference: 72 x 16 for air (0.25
+  points). For grease all grids lie within the table's own ~0.5-point bound.
+- Consequence: any further optimisation (band average, air single pass) runs its
+  objective on at least 36 x 8, and its final designs are checked on 72 x 16 or a fine
+  table. The M4 designs are not redone: on 72 x 16 they are within the grid error of
+  the best period found.
+- Designs are written inline in the scan configs (ordercheck job) instead of one
+  lookup-table config per period, to keep 69 designs out of configs/.
+
 ## Open
 - Group index of LYSO at 420 nm: no dispersion source found (docs/references.md);
   M3 uses n_g = n and states the bias.
 - Wavelength at which Epic Crystal quotes n = 1.82 for LYSO is not stated on its page.
 - Knapitsch geometry from the thesis, to replace the Knapitsch-style reference.
+- Mechanism of the early-gain loss above a = lambda/n_LYSO (docs/status.md, period scan).
 - Publication: waiting on Aziz (docs/status.md).

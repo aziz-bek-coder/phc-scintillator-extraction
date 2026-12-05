@@ -29,6 +29,87 @@ repository.
    free private-repository minutes in October. That quota is shared with your other
    private repositories, which I cannot see; please check Settings → Billing → Usage.
    Standard runners are free for this public repository.
+7. **The laptop was found infected on 2026-12-05** (malware running since February).
+   The GitHub login used for this repository (`gh` token in the Windows keyring) may
+   have been copied. Please revoke it (GitHub → Settings → Applications → Authorized
+   OAuth Apps → GitHub CLI) and log in again with `gh auth login`. I checked the
+   repository: no collaborators, deploy keys or webhooks were added, and nothing was
+   pushed between 2026-10-17 and 2026-12-05.
+8. **Technical note**: an outline mapping each section to its figures and numbers is in
+   [note/outline.md](note/outline.md). The text is yours; I review it when it is ready.
+
+## M5 (continued, 2026-12-06) — period scan of the early-photon optima
+
+### Done
+- **Period scan.** The two early-photon optima of M4 keep their fill factor and height;
+  the period runs from 0.15 to 0.56 µm (radius scaled with it). Order 7, ordercheck job.
+  - Configs: `scripts/make_m5_configs.py periods [--fine near|edge|dense]`.
+  - The job now also accepts designs written inline in its config (test:
+    `test_ordercheck_inline_design_matches_the_same_design_from_its_config`).
+  - Run on three angle grids, because the first scan showed sharp structure:
+    18 × 4 (all 20 periods, run 47553061356), 36 × 8 (periods near and just above the
+    optima, runs 47554641833 and 47556646785) and 72 × 16 (the optima and the competing
+    periods, run 47557908335).
+  - Script: `scripts/m5_period_scan.py`; numbers `results/m5_period_scan.json`; figure
+    `docs/figures/m5_period_scan.png`.
+
+### Numbers produced
+Gain over the bare face on the same grid, first-pass model (derivation 05, eq. 1,
+τ = 100 ps; single pass eq. 2). The last row of each medium is the M4 fine table
+(θ 1° × φ 5°, order 9; `results/m4_table_checks.json`) of the M4 optimum.
+
+| Medium, period | 18 × 4 | 36 × 8 | 72 × 16 | single pass, 72 × 16 |
+|---|---|---|---|---|
+| Grease, a = 0.220 µm | +2.0 % | +3.7 % | **+2.6 %** | +4.6 % |
+| Grease, a = 0.234 µm (M4 optimum) | — | +3.0 % | **+2.6 %** | +4.7 % |
+| Grease, M4 fine table at 0.234 µm | | | +3.1 % | +5.3 % |
+| Air, a = 0.220 µm | +7.1 % | +9.4 % | **+8.0 %** | +13.1 % |
+| Air, a = 0.232 µm (M4 optimum) | — | +9.1 % | **+7.4 %** | +13.6 % |
+| Air, a = 0.260 µm | +1.2 % | +7.6 % | +5.1 % | +15.3 % |
+| Air, a = 0.280 µm | +1.9 % | +6.1 % | +4.5 % | +18.2 % |
+| Air, a = 0.300 µm | +2.7 % | +9.3 % | +5.9 % | +24.8 % |
+| Air, a = 0.350 µm | +2.2 % | — | +5.7 % | +22.6 % |
+| Air, M4 fine table at 0.232 µm | | | +7.7 % | +13.8 % |
+
+Largest energy error over all solves: 1e-10.
+
+### What this means
+- **The M4 periods are at the top of the period dependence.** At the grid that agrees
+  with the M4 fine table (72 × 16 for air, within 0.3 points), the best period is
+  a = 0.22 µm, +0.6 points above the M4 optimum in air and equal to it with grease.
+  That is the size of the angle-grid error, so the M4 designs stand; there is no
+  reason to redesign.
+- **The early gain is flat near the optimum.** With grease it stays at +2.6 % from
+  0.220 to 0.234 µm (72 × 16) and within +2.8 to +3.7 % from 0.19 to 0.30 µm (36 × 8).
+  For fabrication this means a period error of a few per cent costs little.
+- **Above λ/n_LYSO timing and yield part ways, by period alone.** In air, going from
+  a = 0.22 to 0.30 µm lowers the early gain from +8.0 to +5.9 % while the single-pass
+  gain rises from +13 to +25 % (72 × 16). This is the M4 conclusion (timing and yield
+  want different designs) seen in one parameter. A likely mechanism, not tested here:
+  for a > λ/n₁ = 0.232 µm a first diffracted order propagates inside LYSO even at
+  normal incidence, so the layer can scatter direct, early photons into long oblique
+  paths while it also extracts more trapped light.
+- **The 18 × 4 grid of the optimiser is not reliable away from the optima.** It
+  under-estimates the early gain in air at a = 0.26–0.30 µm by up to 3.9 points
+  against 72 × 16 (6.6 points against 36 × 8), and it
+  produced a false dip with grease at a = 0.22 µm. The optimiser therefore saw larger
+  periods as worse than they are. The 72 × 16 values show the M4 optimum is still the
+  better early design, so the M4 result holds, but the restart check (M5, check 2)
+  ran on the same grid and its ranking of distant optima is uncertain.
+
+### Open issues
+1. **Grid convergence is not monotone.** For grease, 36 × 8 is closer to the M4 table
+   than 72 × 16 (0.1 against 0.5 points). The table itself has a grid-error bound of
+   about 0.5 points of gain (results/m4_table_checks.json). Differences below
+   ~0.5 points between periods are not resolved.
+2. **Any new optimisation should use at least 36 × 8**, better 72 × 16 for air
+   (decision of 2026-12-06).
+3. The mechanism above λ/n₁ is an interpretation. A check would split the early yield
+   by incidence angle at a = 0.22 and 0.30 µm.
+
+### Next
+- Release `results-2026-12-06` with the outputs of all 26 runs (made after merge).
+- The technical note (Aziz). The period scan gives section 3 its "why here" figure.
 
 ## M5 — robustness checks, final figures, publication (started 2026-10-17)
 

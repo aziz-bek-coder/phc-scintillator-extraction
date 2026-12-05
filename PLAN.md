@@ -35,8 +35,9 @@ Dates revised 2026-10-15 (Aziz): pause 21 Dec 2026 to 3 Jan 2027.
 - [x] History audited; emails rewritten to the noreply address (one approved rewrite)
 - [x] MIT licence; README "work in progress"; actions pinned; read-only workflow token
 - [x] Remote compute workflow (`compute.yml`) and job driver (`scripts/remote_job.py`)
-- [ ] Repository public (blocked: PR #1 ref still exposes old commits; docs/status.md)
-- [ ] Secret scanning push protection and branch protection (after publication)
+- [x] Repository public, as a fresh repository with a clean history (2026-10-17;
+      docs/decisions.md)
+- [x] Secret scanning push protection and branch protection (2026-10-17)
 - [x] First remote job: RCWA benchmark (run 38798175139); grids sized from it
 
 ## M2 — angle-resolved RCWA for a reference photonic crystal (by 22 Nov 2026) — done 2026-10-16
@@ -79,5 +80,7 @@ Dates revised 2026-10-15 (Aziz): pause 21 Dec 2026 to 3 Jan 2027.
 - [x] All figures regenerated from scripts in one command (`scripts/make_figures.py`;
       run outputs in release `results-2026-10-17`)
 - [x] README limitations stated explicitly (README to be finalised with the note)
-- [ ] Technical note written by Aziz (agents review for correctness and clarity only)
+- [x] Period scan near λ/n_LYSO of both early-photon optima (`results/m5_period_scan.json`)
+- [ ] Technical note written by Aziz (agents review for correctness and clarity only;
+      outline in `docs/note/outline.md`)
 - [x] Licence chosen; repo made public with Aziz's explicit approval (2026-10-17)
